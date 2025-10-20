@@ -1,5 +1,7 @@
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { TrendingUp, Target, Zap, BarChart3, Users, Megaphone } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { useInView } from 'framer-motion';
 
 const services = [
   {
@@ -49,23 +51,34 @@ export default function WhatWeDo() {
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {services.map((service, index) => (
-            <Card
+            <motion.div
               key={index}
-              className="hover-elevate transition-all duration-300"
-              data-testid={`card-service-${index}`}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <CardHeader className="space-y-4">
-                <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center">
-                  <service.icon className="h-6 w-6 text-primary" />
-                </div>
-                <div className="space-y-2">
-                  <CardTitle className="text-xl">{service.title}</CardTitle>
-                  <CardDescription className="text-base leading-relaxed">
-                    {service.description}
-                  </CardDescription>
-                </div>
-              </CardHeader>
-            </Card>
+              <Card
+                className="hover-elevate transition-all duration-300 h-full group"
+                data-testid={`card-service-${index}`}
+              >
+                <CardHeader className="space-y-4">
+                  <motion.div 
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                    className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors"
+                  >
+                    <service.icon className="h-6 w-6 text-primary" />
+                  </motion.div>
+                  <div className="space-y-2">
+                    <CardTitle className="text-xl">{service.title}</CardTitle>
+                    <CardDescription className="text-base leading-relaxed">
+                      {service.description}
+                    </CardDescription>
+                  </div>
+                </CardHeader>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </div>

@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Send } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function ChatSection() {
   const [name, setName] = useState('');
@@ -26,15 +27,41 @@ export default function ChatSection() {
   return (
     <section id="chat" className="py-16 md:py-24 lg:py-32 bg-accent/30">
       <div className="max-w-4xl mx-auto px-6 md:px-8">
-        <div className="bg-accent/50 rounded-lg p-8 md:p-12">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="bg-accent/50 rounded-lg p-8 md:p-12 shadow-xl"
+        >
           <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="text-3xl md:text-4xl font-bold text-foreground mb-4"
+            >
               Transform Your Brand with High-Impact Paid Search Campaigns!
-            </h2>
-            <p className="text-lg text-muted-foreground mb-2">
-              The team at Adin continuously monitors and optimizes our campaigns, keeping us ahead of the competition.
-            </p>
-            <p className="text-sm text-muted-foreground">+1-485-456-0102</p>
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="text-lg text-muted-foreground mb-2"
+            >
+              The team at Jupho continuously monitors and optimizes our campaigns, keeping us ahead of the competition.
+            </motion.p>
+            <motion.p 
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="text-sm text-muted-foreground font-semibold"
+            >
+              +1-485-456-0102
+            </motion.p>
           </div>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
@@ -70,17 +97,19 @@ export default function ChatSection() {
               />
             </div>
             <div className="flex justify-center">
-              <Button
-                type="submit"
-                size="lg"
-                className="group rounded-full px-8"
-                data-testid="button-send-message"
-              >
-                GET AN AUDIT
-              </Button>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="group rounded-full px-8 shadow-lg hover:shadow-xl transition-shadow duration-300"
+                  data-testid="button-send-message"
+                >
+                  GET AN AUDIT
+                </Button>
+              </motion.div>
             </div>
           </form>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

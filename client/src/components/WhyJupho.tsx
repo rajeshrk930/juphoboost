@@ -1,5 +1,6 @@
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Award, Brain, Gauge, Shield } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const reasons = [
   {
@@ -38,23 +39,34 @@ export default function WhyJupho() {
         </div>
         <div className="grid md:grid-cols-2 gap-6 md:gap-8">
           {reasons.map((reason, index) => (
-            <Card
+            <motion.div
               key={index}
-              className="hover-elevate transition-all duration-300"
-              data-testid={`reason-${index}`}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <CardHeader className="space-y-4">
-                <div className="w-14 h-14 rounded-md bg-chart-2/10 flex items-center justify-center">
-                  <reason.icon className="h-7 w-7 text-chart-2" />
-                </div>
-                <div className="space-y-2">
-                  <CardTitle className="text-2xl">{reason.title}</CardTitle>
-                  <CardDescription className="text-base leading-relaxed">
-                    {reason.description}
-                  </CardDescription>
-                </div>
-              </CardHeader>
-            </Card>
+              <Card
+                className="hover-elevate transition-all duration-300 h-full group"
+                data-testid={`reason-${index}`}
+              >
+                <CardHeader className="space-y-4">
+                  <motion.div 
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                    className="w-14 h-14 rounded-md bg-chart-2/10 flex items-center justify-center group-hover:bg-chart-2/20 transition-colors"
+                  >
+                    <reason.icon className="h-7 w-7 text-chart-2" />
+                  </motion.div>
+                  <div className="space-y-2">
+                    <CardTitle className="text-2xl">{reason.title}</CardTitle>
+                    <CardDescription className="text-base leading-relaxed">
+                      {reason.description}
+                    </CardDescription>
+                  </div>
+                </CardHeader>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </div>

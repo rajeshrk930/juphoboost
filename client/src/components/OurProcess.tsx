@@ -1,4 +1,5 @@
 import { Search, Lightbulb, Rocket, LineChart, TrendingUp, Target } from 'lucide-react';
+import { motion } from 'framer-motion';
 import teamPhoto from '@assets/generated_images/Team_collaboration_office_photo_241f1003.png';
 
 const steps = [
@@ -42,8 +43,12 @@ export default function OurProcess() {
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-6 mb-16">
           {steps.map((step, index) => (
-            <div
+            <motion.div
               key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: index * 0.15 }}
               className="relative"
               data-testid={`step-${index}`}
             >
@@ -52,9 +57,13 @@ export default function OurProcess() {
                   <div className="text-7xl font-bold font-mono text-muted/20 absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4">
                     {step.number}
                   </div>
-                  <div className="relative z-10 w-16 h-16 rounded-full bg-primary flex items-center justify-center">
+                  <motion.div 
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                    className="relative z-10 w-16 h-16 rounded-full bg-primary flex items-center justify-center shadow-lg"
+                  >
                     <step.icon className="h-8 w-8 text-primary-foreground" />
-                  </div>
+                  </motion.div>
                 </div>
                 <h3 className="text-xl font-semibold text-foreground">{step.title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{step.description}</p>
@@ -62,40 +71,80 @@ export default function OurProcess() {
               {index < steps.length - 1 && (
                 <div className="hidden lg:block absolute top-8 left-[60%] w-[80%] h-0.5 bg-border" />
               )}
-            </div>
+            </motion.div>
           ))}
         </div>
-        <div className="relative bg-foreground text-background rounded-lg overflow-hidden">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="relative bg-foreground text-background rounded-lg overflow-hidden shadow-2xl"
+        >
           <div className="grid lg:grid-cols-2 gap-0">
             <div className="p-12 flex flex-col justify-center space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-md bg-red-500 flex items-center justify-center">
+              <motion.div 
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="flex items-center gap-4"
+              >
+                <div className="w-12 h-12 rounded-md bg-red-500 flex items-center justify-center shadow-lg">
                   <TrendingUp className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <div className="text-3xl font-bold">25+</div>
+                  <motion.div 
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: 0.3 }}
+                    className="text-3xl font-bold"
+                  >
+                    25+
+                  </motion.div>
                   <div className="text-sm text-background/80">Years driving growth</div>
                 </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-md bg-red-500 flex items-center justify-center">
+              </motion.div>
+              <motion.div 
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+                className="flex items-center gap-4"
+              >
+                <div className="w-12 h-12 rounded-md bg-red-500 flex items-center justify-center shadow-lg">
                   <Target className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <div className="text-3xl font-bold">1450+</div>
+                  <motion.div 
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: 0.5 }}
+                    className="text-3xl font-bold"
+                  >
+                    1450+
+                  </motion.div>
                   <div className="text-sm text-background/80">Projects completed successfully</div>
                 </div>
-              </div>
+              </motion.div>
             </div>
-            <div className="relative h-64 lg:h-auto">
+            <motion.div 
+              initial={{ opacity: 0, scale: 1.1 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="relative h-64 lg:h-auto overflow-hidden"
+            >
               <img
                 src={teamPhoto}
                 alt="Team collaboration"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
-            </div>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

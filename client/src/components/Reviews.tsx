@@ -1,6 +1,7 @@
 import { Card, CardHeader, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Star, Award } from 'lucide-react';
+import { motion } from 'framer-motion';
 import testimonial1 from '@assets/generated_images/Female_client_testimonial_portrait_555347e3.png';
 import testimonial2 from '@assets/generated_images/Male_client_testimonial_portrait_72198df9.png';
 import testimonial3 from '@assets/generated_images/Young_entrepreneur_testimonial_portrait_ec213900.png';
@@ -43,7 +44,13 @@ export default function Reviews() {
           </h2>
         </div>
         <div className="grid md:grid-cols-2 gap-6 md:gap-8 mb-12">
-          <Card className="hover-elevate transition-all duration-300 bg-card" data-testid="review-main">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <Card className="hover-elevate transition-all duration-300 bg-card h-full" data-testid="review-main">
             <CardHeader>
               <div className="text-sm font-medium mb-2">Theme Quality</div>
             </CardHeader>
@@ -63,7 +70,14 @@ export default function Reviews() {
               </div>
             </CardContent>
           </Card>
-          <div className="space-y-6">
+          </motion.div>
+          <motion.div 
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="space-y-6"
+          >
             <div className="bg-card p-6 rounded-md border border-card-border">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-sm font-medium">Review On</span>
@@ -93,15 +107,21 @@ export default function Reviews() {
               </div>
               <div className="text-sm text-muted-foreground">1500+ Reviews</div>
             </div>
-          </div>
+          </motion.div>
         </div>
         <div className="grid md:grid-cols-3 gap-6 md:gap-8">
           {reviews.slice(0, 3).map((review, index) => (
-            <Card
+            <motion.div
               key={index}
-              className="hover-elevate transition-all duration-300"
-              data-testid={`review-${index}`}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
             >
+              <Card
+                className="hover-elevate transition-all duration-300 h-full"
+                data-testid={`review-${index}`}
+              >
               <CardHeader>
                 <div className="flex gap-1 mb-3">
                   {Array.from({ length: review.rating }).map((_, i) => (
@@ -127,6 +147,7 @@ export default function Reviews() {
                 </div>
               </CardContent>
             </Card>
+            </motion.div>
           ))}
         </div>
       </div>

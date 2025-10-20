@@ -1,4 +1,5 @@
 import { Building2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const clients = [
   { name: 'TechFlow', industry: 'SaaS' },
@@ -20,9 +21,14 @@ export default function ClientsShowcase() {
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
           {clients.map((client, index) => (
-            <div
+            <motion.div
               key={index}
-              className="flex flex-col items-center justify-center p-6 bg-background rounded-md hover-elevate transition-all duration-300"
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.4, delay: index * 0.05 }}
+              whileHover={{ y: -5 }}
+              className="flex flex-col items-center justify-center p-6 bg-card rounded-md hover-elevate transition-all duration-300 shadow-sm"
               data-testid={`client-${index}`}
             >
               <Building2 className="h-12 w-12 text-muted-foreground/40 mb-3" />
@@ -30,7 +36,7 @@ export default function ClientsShowcase() {
                 <div className="font-semibold text-foreground">{client.name}</div>
                 <div className="text-sm text-muted-foreground">{client.industry}</div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
