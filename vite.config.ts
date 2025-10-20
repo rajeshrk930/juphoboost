@@ -3,22 +3,20 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
+const plugins = [
+  react(),
+  runtimeErrorOverlay(),
+];
+
+if (process.env.NODE_ENV !== "production" && process.env.REPL_ID !== undefined) {
+  // Only require these plugins in Node.js, not in the browser
+  const cartographer = require("@replit/vite-plugin-cartographer").cartographer();
+  const devBanner = require("@replit/vite-plugin-dev-banner").devBanner();
+  plugins.push(cartographer, devBanner);
+}
+
 export default defineConfig({
-  plugins: [
-    react(),
-    runtimeErrorOverlay(),
-    ...(process.env.NODE_ENV !== "production" &&
-    process.env.REPL_ID !== undefined
-      ? [
-          await import("@replit/vite-plugin-cartographer").then((m) =>
-            m.cartographer(),
-          ),
-          await import("@replit/vite-plugin-dev-banner").then((m) =>
-            m.devBanner(),
-          ),
-        ]
-      : []),
-  ],
+  plugins,
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
@@ -37,4 +35,7 @@ export default defineConfig({
       deny: ["**/.*"],
     },
   },
+  define: {
+    'process.env': {}
+  }
 });

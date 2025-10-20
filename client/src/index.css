@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -210,8 +212,89 @@
     @apply border-border;
   }
 
-  body {
-    @apply font-sans antialiased bg-background text-foreground;
+  html, body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #fff;
+    color: #222;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  section, .card, .container {
+    border-radius: 1.25rem;
+    box-shadow: 0 2px 16px 0 rgba(0,0,0,0.04);
+    background: #fff;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+
+  button, .btn {
+    border-radius: 9999px;
+    font-weight: 600;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+
+  a {
+    color: #222;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  a:hover {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  /* Responsive spacing */
+  .container {
+    padding: 2rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+/* Apply Inter font globally, set base background, smooth transitions, and minimal style */
+body {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(ellipse at top, #ede9fe 0%, #fff 100%);
+  color: #23223a;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  transition: background 0.4s, color 0.4s;
+}
+
+section, .card, .container {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 24px 0 rgba(80, 80, 120, 0.08);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+button, a {
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px 0 rgba(80, 80, 120, 0.08);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+button:hover, a:hover {
+  background: #6d28d9;
+  color: #fff;
+  box-shadow: 0 4px 16px 0 rgba(80, 80, 120, 0.12);
+}
+
+img, svg {
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  section, .card, .container {
+    padding: 1rem;
+    margin-bottom: 1rem;
   }
 }
 

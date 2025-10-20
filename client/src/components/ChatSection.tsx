@@ -1,115 +1,33 @@
-import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { useToast } from '@/hooks/use-toast';
-import { Send } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 export default function ChatSection() {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-  const { toast } = useToast();
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Form submitted:', { name, email, message });
-    toast({
-      title: 'Message sent!',
-      description: "We'll get back to you within 24 hours.",
-    });
-    setName('');
-    setEmail('');
-    setMessage('');
-  };
-
   return (
-    <section id="chat" className="py-16 md:py-24 lg:py-32 bg-accent/30">
-      <div className="max-w-4xl mx-auto px-6 md:px-8">
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="bg-accent/50 rounded-lg p-8 md:p-12 shadow-xl"
-        >
-          <div className="text-center mb-8">
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-3xl md:text-4xl font-bold text-foreground mb-4"
-            >
-              Transform Your Brand with High-Impact Paid Search Campaigns!
-            </motion.h2>
-            <motion.p 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-lg text-muted-foreground mb-2"
-            >
-              The team at Jupho continuously monitors and optimizes our campaigns, keeping us ahead of the competition.
-            </motion.p>
-            <motion.p 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="text-sm text-muted-foreground font-semibold"
-            >
-              +1-485-456-0102
-            </motion.p>
+    <section id="chat" className="bg-white py-16 md:py-24 lg:py-32">
+      <div className="max-w-6xl mx-auto px-4 md:px-8">
+        <div className="bg-[#f5f5fa] rounded-3xl flex flex-col md:flex-row items-center justify-between p-10 md:p-16 gap-10 shadow-lg">
+          {/* Left: Heading */}
+          <div className="flex-1 text-left">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2 leading-tight">
+              Transform Your Brand with<br />High-Impact Paid Search Campaigns!
+            </h2>
           </div>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <Input
-                placeholder="Your Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                data-testid="input-name"
-                className="bg-card"
-              />
+          {/* Right: Description, phone, button */}
+          <div className="flex-1 flex flex-col items-center md:items-end text-right gap-4">
+            <p className="text-base md:text-lg text-muted-foreground max-w-md">
+              The team at Adlo continuously monitors and optimizes our campaigns, keeping us ahead of the competition.<br />
+              <span className="block mt-2">Urgent need? call us</span>
+            </p>
+            <div className="text-xl md:text-2xl font-bold text-foreground mt-2 mb-2">
+              +1-485-456-0102
             </div>
-            <div>
-              <Input
-                type="email"
-                placeholder="Your Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                data-testid="input-email"
-                className="bg-card"
-              />
-            </div>
-            <div>
-              <Textarea
-                placeholder="Tell us about your goals and challenges..."
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                required
-                rows={6}
-                data-testid="input-message"
-                className="bg-card"
-              />
-            </div>
-            <div className="flex justify-center">
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="group rounded-full px-8 shadow-lg hover:shadow-xl transition-shadow duration-300"
-                  data-testid="button-send-message"
-                >
-                  GET AN AUDIT
-                </Button>
-              </motion.div>
-            </div>
-          </form>
-        </motion.div>
+            <Button
+              size="lg"
+              className="rounded-full px-8 py-3 font-semibold bg-black text-white hover:bg-gray-900 shadow-md"
+            >
+              GET A FREE AUDIT &gt;
+            </Button>
+          </div>
+        </div>
       </div>
     </section>
   );
