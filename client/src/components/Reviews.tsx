@@ -1,6 +1,6 @@
 import { Card, CardHeader, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { Star } from 'lucide-react';
+import { Star, Award } from 'lucide-react';
 import testimonial1 from '@assets/generated_images/Female_client_testimonial_portrait_555347e3.png';
 import testimonial2 from '@assets/generated_images/Male_client_testimonial_portrait_72198df9.png';
 import testimonial3 from '@assets/generated_images/Young_entrepreneur_testimonial_portrait_ec213900.png';
@@ -34,18 +34,69 @@ const reviews = [
 
 export default function Reviews() {
   return (
-    <section id="reviews" className="py-16 md:py-24 lg:py-32 bg-muted/30">
+    <section id="reviews" className="py-16 md:py-24 lg:py-32 bg-accent/50">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            What Our Clients Say
+        <div className="mb-12 md:mb-16">
+          <div className="text-sm text-muted-foreground mb-2">TESTIMONIALS</div>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 max-w-2xl">
+            We help to achieve customers business goals
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Real stories from real businesses that achieved extraordinary results with Jupho.
-          </p>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {reviews.map((review, index) => (
+        <div className="grid md:grid-cols-2 gap-6 md:gap-8 mb-12">
+          <Card className="hover-elevate transition-all duration-300 bg-card" data-testid="review-main">
+            <CardHeader>
+              <div className="text-sm font-medium mb-2">Theme Quality</div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-muted-foreground leading-relaxed">
+                "We've been partnering with Jupho for our paid search advertising needs, and they have consistently exceeded our expectations."
+              </p>
+              <div className="flex items-center gap-3 pt-2">
+                <Avatar>
+                  <AvatarImage src={testimonial1} alt="Peta Gee" />
+                  <AvatarFallback>PG</AvatarFallback>
+                </Avatar>
+                <div>
+                  <div className="font-semibold text-foreground">Peta Gee</div>
+                  <div className="text-sm text-muted-foreground">CEO at Lifebrandz</div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          <div className="space-y-6">
+            <div className="bg-card p-6 rounded-md border border-card-border">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-sm font-medium">Review On</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-green-600 font-bold">Trustpilot</span>
+                </div>
+              </div>
+              <div className="flex gap-0.5 mb-2">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-5 w-5 fill-green-600 text-green-600" />
+                ))}
+              </div>
+              <div className="text-sm text-muted-foreground">7264+ Reviews</div>
+            </div>
+            <div className="bg-card p-6 rounded-md border border-card-border">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-sm font-medium">Review On</span>
+                <div className="flex items-center gap-2">
+                  <Award className="h-4 w-4 text-red-600" />
+                  <span className="text-red-600 font-bold">Clutch</span>
+                </div>
+              </div>
+              <div className="flex gap-0.5 mb-2">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-5 w-5 fill-red-600 text-red-600" />
+                ))}
+              </div>
+              <div className="text-sm text-muted-foreground">1500+ Reviews</div>
+            </div>
+          </div>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+          {reviews.slice(0, 3).map((review, index) => (
             <Card
               key={index}
               className="hover-elevate transition-all duration-300"
@@ -54,12 +105,12 @@ export default function Reviews() {
               <CardHeader>
                 <div className="flex gap-1 mb-3">
                   {Array.from({ length: review.rating }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-chart-2 text-chart-2" />
+                    <Star key={i} className="h-4 w-4 fill-red-500 text-red-500" />
                   ))}
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-muted-foreground leading-relaxed italic">
+                <p className="text-muted-foreground leading-relaxed">
                   "{review.text}"
                 </p>
                 <div className="flex items-center gap-3 pt-2">

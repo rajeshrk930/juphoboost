@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Play } from 'lucide-react';
-import heroImage from '@assets/generated_images/Marketing_analytics_dashboard_hero_image_79ba44a4.png';
+import { Badge } from '@/components/ui/badge';
+import { ArrowRight, Star, Award } from 'lucide-react';
+import heroImage from '@assets/generated_images/Illustrated_hero_team_collaboration_440e168f.png';
 
 export default function Hero() {
   const scrollToSection = (sectionId: string) => {
@@ -12,58 +13,58 @@ export default function Hero() {
 
   return (
     <section className="pt-32 pb-16 md:pt-40 md:pb-24 lg:pt-48 lg:pb-32">
-      <div className="max-w-7xl mx-auto px-6 md:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="space-y-8">
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight">
-              Transform Your Brand Into a Revenue Machine
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-              Data-driven performance marketing that delivers measurable results. We help ambitious brands scale faster with proven strategies and expert execution.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button
-                size="lg"
-                onClick={() => scrollToSection('chat')}
-                className="group"
-                data-testid="button-get-started"
-              >
-                Get Started
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                onClick={() => scrollToSection('services')}
-                data-testid="button-view-services"
-              >
-                <Play className="mr-2 h-4 w-4" />
-                View Our Services
-              </Button>
-            </div>
-            <div className="flex flex-wrap gap-8 pt-4">
-              <div>
-                <div className="text-4xl md:text-5xl font-bold font-mono text-chart-2">350%</div>
-                <div className="text-sm text-muted-foreground mt-1">Avg. ROI Increase</div>
-              </div>
-              <div>
-                <div className="text-4xl md:text-5xl font-bold font-mono text-chart-2">$50M+</div>
-                <div className="text-sm text-muted-foreground mt-1">Revenue Generated</div>
-              </div>
-              <div>
-                <div className="text-4xl md:text-5xl font-bold font-mono text-chart-2">200+</div>
-                <div className="text-sm text-muted-foreground mt-1">Brands Scaled</div>
-              </div>
-            </div>
+      <div className="max-w-6xl mx-auto px-6 md:px-8">
+        <div className="text-center space-y-8">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight max-w-4xl mx-auto">
+            Boost your business with results-driven paid search ads!
+          </h1>
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+            Our seasoned team of paid search specialists, strategic cutting-edge technology
+          </p>
+          <div className="flex justify-center">
+            <Button
+              size="lg"
+              onClick={() => scrollToSection('chat')}
+              className="group rounded-full px-8"
+              data-testid="button-lets-talk"
+            >
+              LET'S TALK
+            </Button>
           </div>
-          <div className="relative">
-            <div className="relative rounded-lg overflow-hidden shadow-xl">
-              <img
-                src={heroImage}
-                alt="Marketing Analytics Dashboard"
-                className="w-full h-auto"
-                data-testid="img-hero"
-              />
+          <div className="relative max-w-3xl mx-auto">
+            <img
+              src={heroImage}
+              alt="Team Collaboration Illustration"
+              className="w-full h-auto"
+              data-testid="img-hero"
+            />
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-8 pt-4">
+            <div className="flex items-center gap-3">
+              <div className="flex -space-x-2">
+                <div className="w-10 h-10 rounded-full bg-primary/20 border-2 border-background" />
+                <div className="w-10 h-10 rounded-full bg-primary/30 border-2 border-background" />
+                <div className="w-10 h-10 rounded-full bg-primary/40 border-2 border-background" />
+              </div>
+              <div className="text-left">
+                <div className="text-sm font-medium">Meet Our Experts</div>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 text-sm">
+              <Award className="h-5 w-5" />
+              <span className="font-semibold">Google Partner Agency</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 bg-card px-3 py-2 rounded-md border border-card-border">
+                <Award className="h-4 w-4" />
+                <span className="text-sm font-semibold">Clutch</span>
+              </div>
+              <div className="flex gap-0.5">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-red-500 text-red-500" />
+                ))}
+              </div>
+              <span className="text-sm text-muted-foreground">1500+ Reviews</span>
             </div>
           </div>
         </div>

@@ -36,15 +36,16 @@ const services = [
 
 export default function WhatWeDo() {
   return (
-    <section id="services" className="py-16 md:py-24 lg:py-32 bg-muted/30">
+    <section id="services" className="py-16 md:py-24 lg:py-32">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            What We Do
+        <div className="mb-12 md:mb-16">
+          <div className="text-sm text-muted-foreground mb-2">WHAT WE DO</div>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 max-w-2xl">
+            Driving success through strategic paid search advertising!
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Full-service performance marketing solutions designed to accelerate your growth and maximize revenue.
-          </p>
+          <button className="text-sm font-medium text-foreground hover-elevate px-4 py-2 rounded-md border border-border">
+            ABOUT JUPHO AGENCY →
+          </button>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {services.map((service, index) => (

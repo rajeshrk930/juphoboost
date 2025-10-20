@@ -11,15 +11,12 @@ const clients = [
 
 export default function ClientsShowcase() {
   return (
-    <section id="clients" className="py-16 md:py-24 lg:py-32 bg-muted/30">
+    <section id="clients" className="py-16 md:py-24 lg:py-32">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Trusted by Leading Brands
+          <h2 className="text-2xl md:text-3xl font-medium text-muted-foreground mb-4">
+            Increase your brand's revenue with Jupho
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            We've helped companies across industries achieve remarkable growth and market leadership.
-          </p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
           {clients.map((client, index) => (

@@ -24,56 +24,63 @@ export default function ChatSection() {
   };
 
   return (
-    <section id="chat" className="py-16 md:py-24 lg:py-32 bg-muted/30">
-      <div className="max-w-2xl mx-auto px-6 md:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Ready to Grow Your Brand?
-          </h2>
-          <p className="text-lg md:text-xl text-muted-foreground">
-            Get in touch with our team to discuss how we can help you achieve your goals.
-          </p>
+    <section id="chat" className="py-16 md:py-24 lg:py-32 bg-accent/30">
+      <div className="max-w-4xl mx-auto px-6 md:px-8">
+        <div className="bg-accent/50 rounded-lg p-8 md:p-12">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+              Transform Your Brand with High-Impact Paid Search Campaigns!
+            </h2>
+            <p className="text-lg text-muted-foreground mb-2">
+              The team at Adin continuously monitors and optimizes our campaigns, keeping us ahead of the competition.
+            </p>
+            <p className="text-sm text-muted-foreground">+1-485-456-0102</p>
+          </div>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div>
+              <Input
+                placeholder="Your Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                data-testid="input-name"
+                className="bg-card"
+              />
+            </div>
+            <div>
+              <Input
+                type="email"
+                placeholder="Your Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                data-testid="input-email"
+                className="bg-card"
+              />
+            </div>
+            <div>
+              <Textarea
+                placeholder="Tell us about your goals and challenges..."
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                required
+                rows={6}
+                data-testid="input-message"
+                className="bg-card"
+              />
+            </div>
+            <div className="flex justify-center">
+              <Button
+                type="submit"
+                size="lg"
+                className="group rounded-full px-8"
+                data-testid="button-send-message"
+              >
+                GET AN AUDIT
+              </Button>
+            </div>
+          </form>
         </div>
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <Input
-              placeholder="Your Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              data-testid="input-name"
-            />
-          </div>
-          <div>
-            <Input
-              type="email"
-              placeholder="Your Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              data-testid="input-email"
-            />
-          </div>
-          <div>
-            <Textarea
-              placeholder="Tell us about your goals and challenges..."
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              required
-              rows={6}
-              data-testid="input-message"
-            />
-          </div>
-          <Button
-            type="submit"
-            size="lg"
-            className="w-full group"
-            data-testid="button-send-message"
-          >
-            Send Message
-            <Send className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-          </Button>
-        </form>
       </div>
     </section>
   );
